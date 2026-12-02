@@ -1,258 +1,632 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SmartAssets - Romaneio NFC</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<style>
-body{font-family:Arial,sans-serif;background:#eef2f7;margin:0}
-header{background:#0b5ed7;color:#fff;padding:18px;text-align:center}
-.container{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input,button{padding:10px;border-radius:6px;border:1px solid #bbb}
-button{cursor:pointer}
-.primary{background:#0b5ed7;color:#fff;border:none}
-.success{background:#198754;color:#fff;border:none}
-.danger{background:#dc3545;color:#fff;border:none}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{border:1px solid #ddd;padding:8px}
-th{background:#f3f3f3}
-#status{margin:12px 0;font-weight:bold}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17392f">
+  <meta name="description" content="A Benvante transforma sua fotografia em um ímã vintage personalizado com uma memória digital exclusiva, acessada por NFC ou QR Code. Pequenas representações de grandes memórias.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Benvante — Collecting Memories">
+  <meta property="og:description" content="Sua história em um ímã. Sua memória a um toque de distância.">
+  <meta property="og:image" content="assets/benvante-emblema.webp">
+  <title>Benvante — Collecting Memories</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <style>
+    :root {
+      --forest: #17392f;
+      --forest-2: #21483b;
+      --forest-3: #2b5647;
+      --cream: #f3ead7;
+      --paper: #e8dcc2;
+      --paper-light: #faf5e9;
+      --gold: #b58b4b;
+      --gold-light: #d6b878;
+      --brown: #493824;
+      --ink: #2f3028;
+      --muted: #777160;
+      --line: rgba(73, 56, 36, .2);
+      --shadow: 0 22px 55px rgba(32, 30, 21, .16);
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Trebuchet MS', Arial, sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(rgba(83, 67, 39, .055) .7px, transparent .7px),
+        linear-gradient(115deg, rgba(255,255,255,.18), transparent 45%, rgba(130,101,54,.035));
+      background-size: 7px 7px, 100% 100%;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 1000; }
+    .skip-link:focus { left: 12px; top: 12px; background: var(--cream); padding: 10px 14px; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold-light); text-transform: uppercase; letter-spacing: .19em;
+      font-size: .68rem; font-weight: 700;
+    }
+    .eyebrow::before, .eyebrow::after { content: ''; width: 25px; height: 1px; background: currentColor; opacity: .8; }
+    .section-kicker { color: #8d6b36; text-transform: uppercase; letter-spacing: .2em; font-size: .68rem; font-weight: 800; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; }
+    h1 { font-size: clamp(2.8rem, 6.2vw, 5.6rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.35rem; }
+    .script { font-family: var(--serif); font-style: italic; }
+    .muted { color: var(--muted); }
+    .ornament { display: flex; align-items: center; gap: 12px; color: var(--gold); }
+    .ornament::before, .ornament::after { content: ''; height: 1px; flex: 1; background: currentColor; opacity: .6; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      min-height: 50px; padding: 13px 22px; border: 1px solid transparent; border-radius: 3px;
+      text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem;
+      font-weight: 800; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--gold); color: #1e2c23; border-color: var(--gold); box-shadow: 0 8px 20px rgba(181,139,75,.2); }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline { color: var(--cream); border-color: rgba(243,234,215,.42); background: transparent; }
+    .btn-outline:hover { background: rgba(243,234,215,.08); border-color: var(--gold-light); }
+    .btn-dark { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+    .btn-dark:hover { background: var(--forest-2); }
+    .icon { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50; background: rgba(23,57,47,.97);
+      border-bottom: 1px solid rgba(214,184,120,.28); backdrop-filter: blur(12px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--cream); min-width: 0; }
+    .brand img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; border: 1px solid var(--gold); }
+    .brand-name { font-family: var(--serif); font-size: 1.5rem; line-height: 1; letter-spacing: .1em; }
+    .brand-tag { display: block; margin-top: 5px; color: var(--gold-light); font-size: .53rem; letter-spacing: .2em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
+    .nav-links a { color: rgba(243,234,215,.84); text-decoration: none; font-size: .77rem; letter-spacing: .04em; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links .nav-cta { padding: 11px 15px; color: var(--forest); background: var(--gold); text-transform: uppercase; letter-spacing: .12em; font-size: .65rem; font-weight: 800; }
+    .menu-toggle { display: none; color: var(--cream); background: none; border: 1px solid rgba(243,234,215,.35); padding: 9px 11px; border-radius: 3px; }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden; color: var(--cream); background: var(--forest);
+      padding: clamp(64px, 8vw, 108px) 0 88px;
+      background-image: radial-gradient(circle at 78% 30%, rgba(181,139,75,.14), transparent 29%), linear-gradient(135deg, rgba(255,255,255,.025), transparent 45%);
+    }
+    .hero::before, .hero::after { content: ''; position: absolute; pointer-events: none; border: 1px solid rgba(214,184,120,.17); border-radius: 50%; }
+    .hero::before { width: 620px; height: 620px; right: -210px; top: -260px; }
+    .hero::after { width: 450px; height: 450px; right: -125px; top: -175px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(40px, 7vw, 90px); }
+    .hero-copy .eyebrow { margin-bottom: 25px; }
+    .hero h1 { max-width: 720px; margin-bottom: 22px; }
+    .hero h1 em { color: var(--gold-light); font-weight: 400; }
+    .hero-lead { max-width: 570px; color: rgba(243,234,215,.82); font-size: clamp(1rem, 1.4vw, 1.13rem); line-height: 1.8; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 30px; color: rgba(243,234,215,.62); font-size: .75rem; }
+    .hero-note svg { color: var(--gold-light); }
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 450px; }
+    .hero-compass-ring { position: absolute; width: min(100%, 440px); aspect-ratio: 1; border: 1px solid rgba(214,184,120,.35); border-radius: 50%; }
+    .hero-compass-ring::before, .hero-compass-ring::after { content: ''; position: absolute; inset: 22px; border: 1px solid rgba(214,184,120,.2); border-radius: 50%; }
+    .hero-compass-ring::after { inset: 48px; border-style: dashed; opacity: .7; }
+    .hero-emblem { position: relative; width: min(84%, 380px); filter: drop-shadow(0 25px 35px rgba(0,0,0,.3)); border-radius: 50%; }
+    .hero-ribbon { position: absolute; right: -4px; bottom: 35px; padding: 13px 19px; color: var(--forest); background: var(--cream); box-shadow: var(--shadow); transform: rotate(-3deg); font-family: var(--serif); font-style: italic; font-size: 1rem; }
+    .hero-ribbon small { display: block; font-family: var(--sans); font-style: normal; text-transform: uppercase; letter-spacing: .15em; font-size: .55rem; color: #8a6a37; }
+    .hero-corner { position: absolute; left: 2px; top: 28px; color: var(--gold-light); font-family: var(--serif); font-size: .72rem; letter-spacing: .17em; writing-mode: vertical-rl; opacity: .7; }
+
+    /* Trust strip */
+    .trust-strip { background: var(--paper-light); border-bottom: 1px solid var(--line); }
+    .trust-items { display: grid; grid-template-columns: repeat(3,1fr); }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 21px 12px; color: var(--forest); border-right: 1px solid var(--line); }
+    .trust-item:last-child { border-right: 0; }
+    .trust-item svg { color: var(--gold); }
+    .trust-item strong { display: block; font-family: var(--serif); font-size: 1rem; font-weight: 600; }
+    .trust-item span { display: block; color: var(--muted); font-size: .68rem; }
+
+    /* Intro */
+    .intro-section { padding: clamp(76px, 9vw, 120px) 0; }
+    .intro-grid { display: grid; grid-template-columns: .75fr 1.25fr; align-items: start; gap: 90px; }
+    .intro-mark { position: sticky; top: 125px; padding: 22px; border: 1px solid rgba(181,139,75,.55); background: rgba(250,245,233,.65); box-shadow: 9px 9px 0 rgba(181,139,75,.12); }
+    .intro-mark img { width: 100%; max-width: 290px; margin: auto; }
+    .intro-mark-caption { text-align: center; margin: 7px 0 0; color: #8a6a37; text-transform: uppercase; letter-spacing: .17em; font-size: .6rem; }
+    .intro-copy h2 { max-width: 650px; margin: 15px 0 23px; color: var(--forest); }
+    .intro-copy p { color: #625d50; max-width: 700px; line-height: 1.9; }
+    .signature { margin-top: 32px; padding-left: 22px; border-left: 2px solid var(--gold); color: var(--forest); font-family: var(--serif); font-style: italic; font-size: 1.42rem; }
+
+    /* How it works */
+    .how-section { padding: clamp(76px, 9vw, 110px) 0; background: #e8dcc3; border-block: 1px solid rgba(73,56,36,.12); }
+    .section-heading { max-width: 720px; margin: 0 auto 52px; text-align: center; }
+    .section-heading h2 { color: var(--forest); margin: 13px 0 15px; }
+    .section-heading p { color: #6d6656; line-height: 1.8; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-card { position: relative; padding: 30px 27px 32px; background: var(--paper-light); border: 1px solid rgba(181,139,75,.42); box-shadow: 8px 8px 0 rgba(73,56,36,.05); }
+    .step-number { display: flex; justify-content: center; align-items: center; width: 42px; height: 42px; margin-bottom: 24px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 1.15rem; }
+    .step-card h3 { color: var(--forest); margin-bottom: 12px; }
+    .step-card p { color: #716a5b; font-size: .9rem; line-height: 1.8; margin-bottom: 0; }
+    .step-icon { position: absolute; top: 28px; right: 25px; width: 35px; height: 35px; color: rgba(181,139,75,.7); }
+
+    /* Product / digital */
+    .digital-section { padding: clamp(76px, 9vw, 115px) 0; background: var(--paper-light); }
+    .digital-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(38px, 7vw, 90px); }
+    .digital-copy h2 { color: var(--forest); margin: 13px 0 20px; }
+    .digital-copy > p { color: #6d6656; line-height: 1.85; }
+    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 22px; margin: 30px 0 32px; }
+    .feature { display: flex; gap: 11px; align-items: flex-start; }
+    .feature-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; background: #e9dfc9; color: var(--forest); border-radius: 50%; }
+    .feature strong { display: block; color: var(--forest); font-family: var(--serif); font-size: .98rem; }
+    .feature span { display: block; color: #827a69; font-size: .75rem; line-height: 1.5; }
+    .memory-preview-wrap { position: relative; padding: 25px; background: #e4d7bc; border: 1px solid rgba(181,139,75,.5); box-shadow: 15px 15px 0 rgba(181,139,75,.12); }
+    .memory-preview { background: var(--paper-light); border: 1px solid rgba(73,56,36,.16); padding: 13px; box-shadow: 0 14px 35px rgba(48,39,23,.1); }
+    .memory-landscape { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--forest); }
+    .memory-meta { padding: 17px 8px 9px; }
+    .memory-meta .tiny-label { color: #94713d; font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+    .memory-meta h3 { color: var(--forest); font-size: 1.5rem; margin: 7px 0 3px; }
+    .memory-meta p { color: #827a69; font-size: .76rem; margin-bottom: 12px; }
+    .memory-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .memory-tags span { padding: 5px 9px; background: #eee5d2; color: #5d5a4d; font-size: .62rem; border-radius: 2px; }
+    .preview-stamp { position: absolute; right: -17px; top: -18px; width: 94px; height: 94px; display: grid; place-items: center; text-align: center; border: 2px solid var(--gold); border-radius: 50%; background: var(--forest); color: var(--cream); font-family: var(--serif); font-size: .7rem; line-height: 1.25; transform: rotate(9deg); box-shadow: 0 5px 15px rgba(0,0,0,.15); }
+    .preview-stamp b { font-size: 1.1rem; color: var(--gold-light); display: block; }
+
+    /* Value band */
+    .value-band { padding: 72px 0; color: var(--cream); background: var(--forest); position: relative; overflow: hidden; }
+    .value-band::before { content: '✳'; position: absolute; right: 7%; top: -100px; color: rgba(214,184,120,.075); font-size: 370px; line-height: 1; }
+    .value-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; }
+    .value-inner h2 { max-width: 770px; margin: 12px 0 13px; }
+    .value-inner p { color: rgba(243,234,215,.7); max-width: 690px; margin-bottom: 0; }
+
+    /* Privacy */
+    .privacy-section { padding: clamp(75px, 9vw, 112px) 0; }
+    .privacy-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 75px; align-items: center; }
+    .privacy-copy h2 { color: var(--forest); margin: 12px 0 18px; }
+    .privacy-copy p { color: #6d6656; line-height: 1.85; }
+    .privacy-options { display: grid; gap: 12px; }
+    .privacy-option { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border: 1px solid rgba(181,139,75,.42); background: rgba(250,245,233,.65); }
+    .privacy-option svg { color: var(--gold); width: 26px; height: 26px; }
+    .privacy-option strong { display: block; color: var(--forest); font-family: var(--serif); }
+    .privacy-option span { display: block; color: #817966; font-size: .78rem; }
+
+    /* FAQ */
+    .faq-section { padding: clamp(75px, 8vw, 105px) 0; background: #e8dcc3; border-block: 1px solid rgba(73,56,36,.12); }
+    .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; }
+    .faq-title h2 { color: var(--forest); margin: 12px 0 15px; }
+    .faq-title p { color: #716a5b; line-height: 1.8; }
+    .faq-list { border-top: 1px solid rgba(73,56,36,.22); }
+    details { border-bottom: 1px solid rgba(73,56,36,.22); padding: 18px 0; }
+    summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; list-style: none; color: var(--forest); font-family: var(--serif); font-size: 1.14rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-family: var(--sans); font-size: 1.3rem; color: var(--gold); }
+    details[open] summary::after { content: '−'; }
+    details p { margin: 12px 34px 0 0; color: #716a5b; font-size: .88rem; line-height: 1.8; }
+
+    /* Order CTA */
+    .order-section { padding: clamp(75px, 9vw, 110px) 0; background: var(--forest); color: var(--cream); }
+    .order-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .order-copy h2 { margin: 13px 0 18px; }
+    .order-copy p { color: rgba(243,234,215,.74); line-height: 1.85; }
+    .order-note { display: flex; gap: 12px; margin-top: 27px; padding-top: 22px; border-top: 1px solid rgba(214,184,120,.26); color: rgba(243,234,215,.65); font-size: .78rem; }
+    .order-form { padding: 30px; background: var(--paper-light); color: var(--ink); border: 1px solid var(--gold); box-shadow: 12px 12px 0 rgba(0,0,0,.13); }
+    .order-form h3 { color: var(--forest); margin-bottom: 6px; }
+    .order-form > p { color: #7a7262; font-size: .78rem; margin-bottom: 22px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; margin-bottom: 6px; color: #605744; font-size: .7rem; letter-spacing: .06em; font-weight: 800; }
+    .field input, .field textarea { width: 100%; padding: 12px 13px; border: 1px solid #d8ccb4; border-radius: 2px; background: #fffdf7; color: var(--ink); outline: none; font-size: .88rem; }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(181,139,75,.13); }
+    .field textarea { min-height: 85px; resize: vertical; }
+    .form-hint { color: #8b826f; font-size: .68rem; line-height: 1.6; margin: 12px 0 0; }
+    .form-feedback { display: none; margin-top: 13px; padding: 10px 12px; background: #f0e6d2; color: #59472d; font-size: .8rem; }
+    .form-feedback.show { display: block; }
+    .order-form .btn { width: 100%; margin-top: 4px; }
+
+    /* Footer */
+    .site-footer { color: rgba(243,234,215,.72); background: #102a23; padding: 45px 0 24px; }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; align-items: center; padding-bottom: 28px; border-bottom: 1px solid rgba(214,184,120,.2); }
+    .footer-brand { display: flex; align-items: center; gap: 13px; color: var(--cream); text-decoration: none; }
+    .footer-brand img { width: 58px; height: 58px; border-radius: 50%; }
+    .footer-brand strong { display: block; font-family: var(--serif); letter-spacing: .12em; font-size: 1.25rem; }
+    .footer-brand span { color: var(--gold-light); display: block; font-size: .58rem; text-transform: uppercase; letter-spacing: .18em; }
+    .footer-motto { max-width: 370px; text-align: right; color: var(--gold-light); font-family: var(--serif); font-style: italic; font-size: 1.08rem; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; font-size: .68rem; color: rgba(243,234,215,.46); }
+    .footer-bottom a { color: rgba(243,234,215,.65); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .7rem; }
+      .hero-grid { gap: 28px; }
+      .hero-visual { min-height: 350px; }
+      .intro-grid { gap: 50px; }
+      .privacy-grid, .faq-layout, .order-grid { gap: 42px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 68px; }
+      .brand img { width: 42px; height: 42px; }
+      .brand-name { font-size: 1.28rem; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 16px 22px 22px; flex-direction: column; align-items: stretch; gap: 0; background: var(--forest); border-bottom: 1px solid rgba(214,184,120,.28); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 3px; font-size: .83rem; border-bottom: 1px solid rgba(243,234,215,.1); }
+      .nav-links .nav-cta { text-align: center; margin-top: 12px; padding: 13px; border: 0; }
+      .hero { padding: 65px 0 60px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero-copy { text-align: center; }
+      .hero-copy .eyebrow { justify-content: center; }
+      .hero h1 { font-size: clamp(2.75rem, 12vw, 4.1rem); }
+      .hero-lead { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-note { justify-content: center; }
+      .hero-visual { min-height: 310px; }
+      .hero-emblem { width: min(76%, 300px); }
+      .hero-compass-ring { width: min(88%, 340px); }
+      .hero-ribbon { right: 0; bottom: 18px; font-size: .85rem; }
+      .trust-items { grid-template-columns: 1fr; padding: 7px 0; }
+      .trust-item { justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line); padding: 13px 8px; }
+      .trust-item:last-child { border-bottom: 0; }
+      .intro-grid, .digital-grid, .privacy-grid, .faq-layout, .order-grid { grid-template-columns: 1fr; }
+      .intro-grid { gap: 34px; }
+      .intro-mark { position: static; max-width: 265px; margin-inline: auto; }
+      .intro-copy { text-align: center; }
+      .signature { text-align: left; max-width: 440px; margin-inline: auto; }
+      .steps { grid-template-columns: 1fr; }
+      .step-card { padding: 25px; }
+      .digital-grid { gap: 42px; }
+      .digital-copy { text-align: center; }
+      .feature-list { text-align: left; }
+      .memory-preview-wrap { max-width: 490px; margin-inline: auto; }
+      .value-inner { grid-template-columns: 1fr; text-align: center; }
+      .value-inner .btn { justify-self: center; }
+      .privacy-copy, .faq-title, .order-copy { text-align: center; }
+      .order-form { padding: 23px 19px; }
+      .footer-main { flex-direction: column; text-align: center; }
+      .footer-motto { text-align: center; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 430px) {
+      .hero-actions .btn { width: 100%; }
+      .feature-list { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .memory-preview-wrap { padding: 13px; }
+      .preview-stamp { width: 78px; height: 78px; right: -8px; top: -13px; font-size: .61rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<header><h2>SmartAssets - Gerador de Romaneio (MVP)</h2></header>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Benvante - início">
+        <img src="assets/benvante-emblema.webp" alt="Emblema da rosa dos ventos Benvante">
+        <span><span class="brand-name">BENVANTE</span><span class="brand-tag">Collecting memories</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        Menu
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="#conceito">A Benvante</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#memoria-digital">Memória digital</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="nav-cta" href="#pedido">Personalizar meu ímã</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="container">
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Lembranças e experiências colecionáveis</span>
+          <h1>Grandes viagens merecem <em>pequenas lembranças.</em></h1>
+          <p class="hero-lead">Transformamos sua fotografia em um ímã vintage personalizado — com uma memória digital exclusiva para guardar a história por trás da imagem.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pedido">Personalizar meu ímã <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#como-funciona">Descobrir como funciona</a>
+          </div>
+          <div class="hero-note">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 6v6c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+            Uma peça feita a partir da sua história. Sem aplicativo para instalar.
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Emblema vintage da Benvante com rosa dos ventos e motociclista">
+          <span class="hero-corner">PERIGRINATIO EST VITA</span>
+          <div class="hero-compass-ring"></div>
+          <img class="hero-emblem" src="assets/benvante-emblema.webp" alt="Emblema Benvante em verde-floresta e dourado antigo">
+          <div class="hero-ribbon"><small>Memórias feitas para durar</small>Collecting memories</div>
+        </div>
+      </div>
+    </section>
 
-<div class="grid">
-<input id="cliente" placeholder="Cliente">
-<input id="projeto" placeholder="Projeto">
-<input id="embarcacao" placeholder="Embarcação">
-<input id="responsavel" placeholder="Responsável">
-</div>
+    <section class="trust-strip" aria-label="Características do produto">
+      <div class="container trust-items">
+        <div class="trust-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 5-4 3 2 3-3 4 4"/></svg>
+          <div><strong>Feito com sua foto</strong><span>Uma arte exclusiva para você</span></div>
+        </div>
+        <div class="trust-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7a5 5 0 0 1 10 0c0 3-5 7-5 7S7 10 7 7Z"/><path d="M12 14v7M8 18h8"/></svg>
+          <div><strong>NFC + QR Code</strong><span>Sua memória a um toque de distância</span></div>
+        </div>
+        <div class="trust-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <div><strong>Memória digital</strong><span>Uma página para guardar sua história</span></div>
+        </div>
+      </div>
+    </section>
 
-<br>
+    <section class="intro-section" id="conceito">
+      <div class="container intro-grid">
+        <div class="intro-mark">
+          <img src="assets/benvante-emblema.webp" alt="Rosa dos ventos Benvante">
+          <p class="intro-mark-caption">A mark for every journey</p>
+        </div>
+        <div class="intro-copy">
+          <span class="section-kicker">A essência Benvante</span>
+          <h2>Não é apenas um ímã. É um pedaço da sua história.</h2>
+          <p>Existem viagens que merecem mais do que uma fotografia esquecida na galeria do celular. A Benvante transforma imagens especiais em pôsteres vintage personalizados e lembranças físicas que fazem parte da sua casa.</p>
+          <p>E a história não termina no ímã: cada peça acompanha uma página digital exclusiva, acessada por aproximação NFC ou leitura do QR Code. Ali, você pode guardar fotos, relatos, localização e conteúdos que tornam aquela lembrança só sua.</p>
+          <div class="signature">Pequenas representações de grandes memórias.</div>
+        </div>
+      </div>
+    </section>
 
-<button class="primary" onclick="iniciar()">Iniciar Romaneio</button>
-<button class="danger" onclick="limpar()">Limpar</button>
-<button onclick="gerarPDF()">Gerar PDF</button>
+    <section class="how-section" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Do momento à lembrança</span>
+          <h2>Sua memória ganha forma em três passos.</h2>
+          <p>Você escolhe a imagem. A Benvante cuida da transformação e prepara o elo entre o ímã e a sua história.</p>
+          <div class="ornament" aria-hidden="true">✦</div>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 18 5-5 3 3 3-4 5 6"/></svg>
+            <h3>Escolha sua fotografia</h3>
+            <p>Envie uma imagem especial e conte onde, quando e por que aquele momento merece ser guardado.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg>
+            <h3>Transformamos em arte</h3>
+            <p>Sua foto ganha uma interpretação em estilo pôster vintage, seguindo a identidade visual da Benvante.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8a7 7 0 0 1 14 0c0 4-7 10-7 10S5 12 5 8Z"/><path d="M12 5v6M9 8h6"/><path d="M5 21h14"/></svg>
+            <h3>Guarde e reviva</h3>
+            <p>Receba seu ímã com NFC e QR Code. Aproxime o celular ou escaneie para abrir sua memória digital.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<div id="status">Romaneio não iniciado.</div>
+    <section class="digital-section" id="memoria-digital">
+      <div class="container digital-grid">
+        <div class="digital-copy">
+          <span class="section-kicker">Além do objeto</span>
+          <h2>Um toque. E a história continua.</h2>
+          <p>Cada ímã Benvante possui um endereço digital exclusivo. Ao aproximar o celular ou escanear o QR Code, você acessa a página daquela lembrança — sem precisar baixar um aplicativo.</p>
+          <div class="feature-list">
+            <div class="feature"><span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 3 3-4 5 5"/></svg></span><div><strong>Fotografias</strong><span>Guarde imagens da experiência.</span></div></div>
+            <div class="feature"><span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><div><strong>Sua história</strong><span>Registre relatos e dedicatórias.</span></div></div>
+            <div class="feature"><span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg></span><div><strong>Localização</strong><span>Marque onde tudo aconteceu.</span></div></div>
+            <div class="feature"><span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8v8M8 5v14M12 9v6M16 4v16M20 8v8"/></svg></span><div><strong>Áudio e vídeo</strong><span>Acrescente vozes e registros.</span></div></div>
+          </div>
+          <a class="btn btn-dark" href="#pedido">Quero criar minha memória <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="memory-preview-wrap">
+          <div class="preview-stamp"><div><b>B</b>MEMORY<br>COLLECTION</div></div>
+          <div class="memory-preview">
+            <svg class="memory-landscape" viewBox="0 0 600 450" role="img" aria-label="Ilustração vintage de montanhas, sol e estrada sinuosa" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#315746"/><stop offset="1" stop-color="#8b7650"/></linearGradient>
+                <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#f3ead7" opacity=".3"/><circle cx="6" cy="5" r=".5" fill="#f3ead7" opacity=".22"/></pattern>
+              </defs>
+              <rect width="600" height="450" fill="url(#sky)"/>
+              <circle cx="440" cy="135" r="58" fill="#c18b45"/>
+              <path d="M0 250 105 105 170 185 260 75 365 215 445 125 600 250V450H0Z" fill="#203d32" stroke="#d7bd86" stroke-width="3"/>
+              <path d="m0 270 110-105 60 54 91-128 105 130 80-67 154 125v171H0Z" fill="#49664e" stroke="#ddc99a" stroke-width="2"/>
+              <path d="m85 183 25-18 22 19M223 159l38-68 38 70M423 184l22-59 29 59" fill="none" stroke="#f0e3c6" stroke-width="4"/>
+              <path d="M0 315 Q140 250 255 315 T600 280V450H0Z" fill="#18392f"/>
+              <path d="M350 450 C310 390 440 365 385 320 C340 282 405 272 470 250" fill="none" stroke="#e3cfa4" stroke-width="40" stroke-linecap="round"/>
+              <path d="M350 450 C310 390 440 365 385 320 C340 282 405 272 470 250" fill="none" stroke="#a77e43" stroke-width="2" stroke-dasharray="9 10"/>
+              <path d="M0 345 45 315 65 348 88 304 111 350M500 350l22-42 24 42 20-30 22 30" fill="none" stroke="#d8c392" stroke-width="4"/>
+              <rect width="600" height="450" fill="url(#grain)"/>
+              <rect x="13" y="13" width="574" height="424" fill="none" stroke="#e5d3a8" stroke-width="2" opacity=".85"/>
+            </svg>
+            <div class="memory-meta">
+              <span class="tiny-label">Memória pessoal · Exemplo ilustrativo</span>
+              <h3>Uma viagem para guardar</h3>
+              <p>Serra, estrada e bons momentos — sua história começa aqui.</p>
+              <div class="memory-tags"><span>Fotografias</span><span>História</span><span>Localização</span><span>Áudio & vídeo</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<h3>Total de itens: <span id="contador">0</span></h3>
+    <section class="value-band">
+      <div class="container value-inner">
+        <div>
+          <span class="eyebrow">Collecting memories</span>
+          <h2>O destino fica na fotografia. A emoção fica na memória.</h2>
+          <p>Um objeto para fazer parte da sua casa. Uma página para preservar os detalhes que tornam cada viagem única.</p>
+        </div>
+        <a class="btn btn-primary" href="#pedido">Começar minha lembrança <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Código</th>
-<th>Descrição</th>
-<th>UID</th>
-<th></th>
-</tr>
-</thead>
-<tbody id="lista"></tbody>
-</table>
+    <section class="privacy-section" id="privacidade">
+      <div class="container privacy-grid">
+        <div class="privacy-copy">
+          <span class="section-kicker">Sua história, suas escolhas</span>
+          <h2>Compartilhe quando quiser. Guarde como preferir.</h2>
+          <p>A memória digital pode ser preparada para visualização pública por link ou protegida por PIN. Você escolhe como sua história poderá ser vista.</p>
+          <p class="muted" style="font-size:.78rem">As opções de privacidade serão confirmadas no momento da personalização do pedido.</p>
+        </div>
+        <div class="privacy-options">
+          <div class="privacy-option">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            <div><strong>Acesso por link</strong><span>Compartilhe a página com pessoas escolhidas por você.</span></div>
+          </div>
+          <div class="privacy-option">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+            <div><strong>Acesso protegido por PIN</strong><span>Adicione uma camada de proteção à sua memória.</span></div>
+          </div>
+          <div class="privacy-option">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div><strong>Sem aplicativo</strong><span>Acesse pelo navegador do celular usando NFC ou QR Code.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <section class="faq-section" id="duvidas">
+      <div class="container faq-layout">
+        <div class="faq-title">
+          <span class="section-kicker">Antes de começar</span>
+          <h2>Algumas respostas para sua jornada.</h2>
+          <p>Se ainda tiver dúvidas sobre a personalização ou a memória digital, fale com a Benvante.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Como funciona a personalização?</summary>
+            <p>Você envia sua fotografia e as informações da lembrança. A Benvante transforma a imagem em uma arte com estética de pôster vintage e produz seu ímã personalizado.</p>
+          </details>
+          <details>
+            <summary>Como acesso a memória digital?</summary>
+            <p>Aproxime um celular compatível da área NFC do ímã ou escaneie o QR Code. Os dois levam à mesma página digital. O acesso também depende das configurações do aparelho e da conexão com a internet.</p>
+          </details>
+          <details>
+            <summary>Preciso instalar algum aplicativo?</summary>
+            <p>Não. A página da memória é aberta diretamente no navegador do celular.</p>
+          </details>
+          <details>
+            <summary>O que posso guardar na página digital?</summary>
+            <p>Você poderá reunir fotografias, uma história ou dedicatória, localização e conteúdos adicionais, como áudios e vídeos, conforme os formatos e limites informados no pedido.</p>
+          </details>
+          <details>
+            <summary>Posso presentear alguém?</summary>
+            <p>Sim. Você pode solicitar o ímã personalizado para presentear e informar quem receberá a lembrança. A Benvante combinará os dados necessários para preparar a página digital.</p>
+          </details>
+          <details>
+            <summary>E se o NFC não funcionar no meu celular?</summary>
+            <p>Use o QR Code impresso na embalagem ou no cartão que acompanha o ímã. Ele abre o mesmo endereço da memória digital.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
-<script>
-let romaneio=[];
-let iniciado=false;
+    <section class="order-section" id="pedido">
+      <div class="container order-grid">
+        <div class="order-copy">
+          <span class="eyebrow">Sua história merece ser guardada</span>
+          <h2>Vamos transformar sua lembrança em uma peça única?</h2>
+          <p>Conte qual memória você gostaria de eternizar. Nossa equipe entra em contato para orientar o envio da fotografia e os detalhes da personalização.</p>
+          <div class="order-note">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 4 6v6c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-4Z"/><path d="M8 12h8M12 8v8"/></svg>
+            <span>Seu ímã é personalizado individualmente. A arte e a página digital são preparadas a partir das informações do seu pedido.</span>
+          </div>
+        </div>
+        <form class="order-form" id="orderForm">
+          <h3>Conte sua ideia</h3>
+          <p>Preencha os campos e continue a conversa pelo WhatsApp.</p>
+          <div class="form-row">
+            <div class="field"><label for="customerName">Seu nome</label><input id="customerName" name="name" autocomplete="name" required placeholder="Como podemos chamar você?"></div>
+            <div class="field"><label for="customerCity">Cidade / região</label><input id="customerCity" name="destination" placeholder="Onde foi essa lembrança?" required></div>
+          </div>
+          <div class="field"><label for="customerMemory">Conte um pouco sobre a lembrança</label><textarea id="customerMemory" name="message" placeholder="Uma viagem, uma pessoa, uma data especial..."></textarea></div>
+          <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="form-hint">Este formulário inicia uma conversa; o envio da fotografia será combinado diretamente pelo WhatsApp. Ao continuar, você concorda em compartilhar os dados preenchidos para receber atendimento sobre seu pedido.</p>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
 
-// Base provisória.
-// Depois substituiremos pela leitura NFC.
-const equipamentos={
-"53:e9:e8:74:b5:00:01":{codigo:"MOG-TRENA-002",descricao:"TRENA C/TRAVA 5 MT"},
-"53:5d:f5:74:b5:00:01":{codigo:"G16S",descricao:"União Aço tubo G16s Parker"},
-"53:57:fc:74:b5:00:01":{codigo:"MOG-Mouse-006",descricao:"Mouse ótico USb BlueTooth"},
-"53:f1:ef:74:b5:00:01":{codigo:"MOG-PAQ-012",descricao:"Paquímetro Starret 150mm"}
-};
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <a class="footer-brand" href="#inicio">
+          <img src="assets/benvante-emblema.webp" alt="">
+          <span><strong>BENVANTE</strong><span>Collecting memories</span></span>
+        </a>
+        <div class="footer-motto">Pequenas representações de grandes memórias.</div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Benvante. Todos os direitos reservados.</span>
+        <a href="#inicio">Voltar ao início ↑</a>
+      </div>
+    </div>
+  </footer>
 
-function iniciar(){
+  <script>
+    // CONFIGURAÇÃO: informe o número oficial com código do país e DDD, somente números.
+    // Exemplo de formato: 55 + DDD + número. Não inclua +, espaços ou traços.
+    const WHATSAPP_NUMBER = "";
 
-    romaneio=[];
-    iniciado=true;
-    atualizar();
-    iniciarLeituraNFC();
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menu');
+    }));
 
-}
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-function adicionarEquipamento(uid){
- if(!iniciado){
-   alert("Inicie o romaneio primeiro.");
-   return;
- }
+    const orderForm = document.getElementById('orderForm');
+    const feedback = document.getElementById('formFeedback');
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(orderForm);
+      const name = String(formData.get('name') || '').trim();
+      const destination = String(formData.get('destination') || '').trim();
+      const message = String(formData.get('message') || '').trim();
 
- if(!equipamentos[uid]){
-    alert("UID não cadastrado.");
-    return;
- }
-
- if(romaneio.find(i=>i.uid===uid)){
-    alert("Equipamento já adicionado.");
-    return;
- }
-
- const eq=equipamentos[uid];
-
- romaneio.push({
-   uid:uid,
-   codigo:eq.codigo,
-   descricao:eq.descricao
- });
-
- atualizar();
-}
-
-function remover(uid){
- romaneio=romaneio.filter(x=>x.uid!==uid);
- atualizar();
-}
-
-function limpar(){
- romaneio=[];
- atualizar();
-}
-
-function atualizar(){
- document.getElementById("contador").textContent=romaneio.length;
-
- let html="";
-
- romaneio.forEach((i,index)=>{
-   html+=`
-   <tr>
-   <td>${index+1}</td>
-   <td>${i.codigo}</td>
-   <td>${i.descricao}</td>
-   <td>${i.uid}</td>
-   <td><button onclick="remover('${i.uid}')">Excluir</button></td>
-   </tr>
-   `;
- });
-
- document.getElementById("lista").innerHTML=html;
-}
-//--------------------------------------------------
-// NFC
-//--------------------------------------------------
-
-let leitorNFC = null;
-
-async function iniciarLeituraNFC(){
-
-    if (!("NDEFReader" in window)) {
-        alert("Este navegador não suporta Web NFC.");
+      if (!name || !destination) {
+        feedback.textContent = 'Preencha seu nome e a cidade ou região da lembrança.';
+        feedback.classList.add('show');
         return;
-    }
-
-    try{
-
-        leitorNFC = new NDEFReader();
-
-        await leitorNFC.scan();
-
-        document.getElementById("status").innerHTML =
-        "🟢 NFC conectado - Aguardando etiqueta...";
-
-        leitorNFC.onreading = (event)=>{
-
-            const uid = event.serialNumber;
-
-            console.log("UID:", uid);
-
-            adicionarEquipamento(uid);
-
-            document.getElementById("status").innerHTML =
-            "🟢 Última leitura: " + uid;
-
-        };
-
-        leitorNFC.onreadingerror = ()=>{
-
-            document.getElementById("status").innerHTML =
-            "🔴 Erro ao ler etiqueta.";
-
-        };
-
-    }
-
-    catch(erro){
-
-        console.error(erro);
-
-        alert("Não foi possível iniciar o NFC.");
-
-    }
-
-}
-async function gerarPDF(){
-
- if(romaneio.length===0){
-    alert("Nenhum item.");
-    return;
- }
-
- const {jsPDF}=window.jspdf;
-
- const pdf=new jsPDF();
-
- pdf.setFontSize(18);
- pdf.text("ROMANEIO",105,15,{align:"center"});
-
- pdf.setFontSize(11);
-
- pdf.text("Cliente: "+document.getElementById("cliente").value,10,30);
- pdf.text("Projeto: "+document.getElementById("projeto").value,10,38);
- pdf.text("Embarcação: "+document.getElementById("embarcacao").value,10,46);
- pdf.text("Responsável: "+document.getElementById("responsavel").value,10,54);
-
- let y=70;
-
- pdf.setFont(undefined,"bold");
- pdf.text("Item",10,y);
- pdf.text("Código",30,y);
- pdf.text("Descrição",70,y);
-
- pdf.setFont(undefined,"normal");
-
- y+=8;
-
- romaneio.forEach((i,idx)=>{
-   pdf.text(String(idx+1),10,y);
-   pdf.text(i.codigo,30,y);
-   pdf.text(i.descricao,70,y);
-   y+=8;
-
-   if(y>270){
-      pdf.addPage();
-      y=20;
-   }
- });
-
- y+=10;
- pdf.setFont(undefined,"bold");
- pdf.text("Total de itens: "+romaneio.length,10,y);
-
- pdf.save("Romaneio.pdf");
-}
-
-// ---------- NFC ----------
-// Basta substituir seu trecho atual por:
-//
-// adicionarEquipamento(uid);
-//
-// Exemplo:
-//
-// const uid = serialNumber;
-//
-// adicionarEquipamento(uid);
-// -------------------------
-
-</script>
-
+      }
+      if (!/^\d{12,13}$/.test(WHATSAPP_NUMBER)) {
+        feedback.textContent = 'O formulário está pronto. Para receber pedidos, configure o número oficial de WhatsApp na variável WHATSAPP_NUMBER, no final deste arquivo.';
+        feedback.classList.add('show');
+        return;
+      }
+      const text = [
+        'Olá! Quero personalizar um ímã Benvante.',
+        '',
+        `Nome: ${name}`,
+        `Destino / região: ${destination}`,
+        message ? `Sobre a lembrança: ${message}` : '',
+        '',
+        'Vou enviar a fotografia para personalização nesta conversa.'
+      ].filter(Boolean).join('\n');
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      feedback.textContent = 'Sua conversa foi preparada. Envie a mensagem no WhatsApp para continuar o atendimento.';
+      feedback.classList.add('show');
+    });
+  </script>
 </body>
 </html>
