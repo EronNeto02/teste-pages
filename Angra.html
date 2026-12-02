@@ -96,16 +96,20 @@
     .photo-caption span { font-size:9px; letter-spacing:.12em; color:var(--gold); font-weight:700; }
     .photo-caption strong { font-family:"Cormorant Garamond",Georgia,serif; font-size:17px; font-weight:700; }
     .photo-count { margin-top:16px; text-align:center; color:var(--muted); font-size:10px; letter-spacing:.16em; text-transform:uppercase; }
-    .music-card { display:grid; grid-template-columns:92px 1fr auto; align-items:center; gap:18px; max-width:760px; margin:0 auto; padding:17px; background:var(--forest); color:var(--cream); border:1px solid var(--gold); box-shadow:var(--shadow); }
+    .music-card { display:grid; grid-template-columns:92px minmax(0,1fr); align-items:center; gap:16px 18px; max-width:760px; margin:0 auto; padding:17px; background:var(--forest); color:var(--cream); border:1px solid var(--gold); box-shadow:var(--shadow); }
+    .spotify-player { grid-column:1 / -1; width:100%; min-width:0; margin-top:2px; overflow:hidden; border-radius:12px; background:#121212; }
+    .spotify-player iframe { display:block; width:100%; min-width:280px; height:152px; border:0; border-radius:12px; }
+    .music-links { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px; margin-top:-5px; }
+    .music-note { grid-column:1 / -1; color:#c9b991; font-size:10px; text-align:left; max-width:none; }
     .record-art { width:92px; height:92px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--gold-light); background:radial-gradient(circle at center, #d6bd85 0 7%, #183b32 8% 21%, #b58b47 22% 23%, #0b2a25 24% 59%, #b58b47 60% 62%, #183b32 63%); color:#f3e6c9; }
     .record-art span { font-size:30px; }
     .music-label { color:var(--gold-light); text-transform:uppercase; font-size:9px; font-weight:700; letter-spacing:.2em; }
     .music-title { margin:3px 0 0; color:#fff3d8; font-family:"Cormorant Garamond",Georgia,serif; font-size:25px; font-weight:700; line-height:1.1; }
     .music-artist { color:#d8c9a6; font-size:12px; }
-    .music-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .music-links { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px; margin-top:-5px; }
     .music-link { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid rgba(243,230,201,.45); border-radius:2px; color:#fff3d8; text-decoration:none; font-size:11px; font-weight:700; }
     .music-link:hover { background:rgba(243,230,201,.12); }
-    .music-note { color:#c9b991; font-size:10px; text-align:right; max-width:100px; }
+    .music-note { grid-column:1 / -1; color:#c9b991; font-size:10px; text-align:left; max-width:none; }
     .memory-end { margin-top:60px; padding:32px 20px; text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
     .memory-end .compass-large { width:70px; height:70px; }
     .memory-end blockquote { margin:17px auto 8px; max-width:680px; color:var(--forest); font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(25px,4vw,35px); font-style:italic; line-height:1.2; }
@@ -144,10 +148,11 @@
       .photo-card:nth-child(4n) { margin-top:0; }
       .photo-caption { align-items:flex-start; flex-direction:column; gap:2px; }
       .photo-caption strong { font-size:15px; }
-      .music-card { grid-template-columns:64px 1fr; gap:12px; padding:13px; }
+      .music-card { grid-template-columns:64px minmax(0,1fr); gap:12px; padding:13px; }
       .record-art { width:64px; height:64px; }
       .record-art span { font-size:22px; }
       .music-title { font-size:21px; }
+      .spotify-player iframe { height:152px; }
       .music-note { grid-column:1/-1; max-width:none; text-align:left; }
       footer { flex-direction:column; align-items:center; text-align:center; }
     }
@@ -283,12 +288,24 @@
             <div class="music-label">Nossa trilha</div>
             <div class="music-title">Sweet Home Alabama</div>
             <div class="music-artist">Lynyrd Skynyrd</div>
-            <div class="music-links">
-              <a class="music-link" href="https://open.spotify.com/track/3VtrOlNHCPdZnEk4e4bwVG" target="_blank" rel="noopener noreferrer">♫ Ouvir no Spotify</a>
-              <a class="music-link" href="https://www.youtube.com/watch?v=JSvKcUIYwak" target="_blank" rel="noopener noreferrer">▶ Ver no YouTube</a>
-            </div>
           </div>
-          <div class="music-note">Abre no serviço escolhido. A reprodução não inicia automaticamente.</div>
+          <div class="spotify-player">
+            <iframe
+              title="Reprodutor oficial do Spotify — Sweet Home Alabama, Lynyrd Skynyrd"
+              src="https://open.spotify.com/embed/track/3VtrOlNHCPdZnEk4e4bwVG?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="music-links">
+            <a class="music-link" href="https://open.spotify.com/track/3VtrOlNHCPdZnEk4e4bwVG" target="_blank" rel="noopener noreferrer">♫ Abrir no Spotify</a>
+            <a class="music-link" href="https://www.youtube.com/watch?v=JSvKcUIYwak" target="_blank" rel="noopener noreferrer">▶ Abrir no YouTube</a>
+          </div>
+          <div class="music-note">Toque em play para ouvir sem sair desta página. A reprodução é fornecida pelo Spotify; dependendo do navegador e da conta, pode ser necessário entrar no serviço ou abrir a faixa diretamente no Spotify.</div>
         </div>
       </section>
 
